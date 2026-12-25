@@ -1,0 +1,31 @@
+StepOrb — Third-Party Software Notices & Licenses
+=================================================
+
+StepOrb (by Yancy Labs, https://yancylabs.com/steporb/) bundles and dynamically
+links the following open-source libraries inside StepOrb.app/Contents/Frameworks:
+
+1. Open CASCADE Technology (OCCT) 8.0.2
+   - License: GNU Lesser General Public License v2.1 (LGPL-2.1) with OCCT Exception
+   - Website: https://www.opencascade.com/
+   - Note: OCCT libraries (libTK*.8.0.dylib) are dynamically linked in
+     Contents/Frameworks/ so users may replace them with compatible builds per LGPL-2.1.
+
+2. oneAPI Threading Building Blocks (oneTBB)
+   - License: Apache License 2.0
+   - Website: https://github.com/oneapi-src/oneTBB
+
+3. FreeType
+   - License: FreeType License (FTL) / GPLv2
+   - Website: https://freetype.org/
+
+4. libpng
+   - License: libpng License (zlib-style)
+   - Website: http://www.libpng.org/pub/png/libpng.html
+
+5. Brotli
+   - License: MIT License
+   - Website: https://github.com/google/brotli
+
+6. Rust Open-Source Crates (wgpu, winit, egui, glam, objc2, cxx, ed25519-dalek, etc.)
+   - Licensed under their respective MIT / Apache-2.0 / BSD licenses as recorded
+     in the project Cargo.lock manifest.

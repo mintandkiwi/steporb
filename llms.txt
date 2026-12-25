@@ -1,0 +1,40 @@
+# StepOrb
+
+> Native Rust/Metal STEP (.step / .stp) 3D CAD assembly viewer and 13-tool local stdio MCP server for macOS Apple Silicon (13.0+), by Yancy Labs. 100% local offline execution with bundled OpenCASCADE 8.0.2, ~13 ms cold start, solid-capped planar & axial wedge sectioning, exact B-Rep measurement, and live GUI sync + headless Metal fallback for AI agents.
+
+## Key Links
+
+- [Product Page (English)](https://yancylabs.com/en/steporb/): Overview, features, and macOS Apple Silicon download.
+- [产品主页（中文）](https://yancylabs.com/steporb/): macOS 轻量化 STEP 查看器与装配体 3D 审阅工具介绍。
+- [AI Agent Install Runbook](https://github.com/mintandkiwi/steporb/blob/main/AGENT_INSTALL.md): Deterministic instructions for Claude Code, Antigravity, Cursor, and Codex CLI.
+- [MCP 13-Tool Reference](https://github.com/mintandkiwi/steporb/blob/main/docs/MCP_TOOLS.md): Complete JSON schemas and examples for all 13 MCP tools.
+- [Auditable Installer Script](https://raw.githubusercontent.com/mintandkiwi/steporb/main/install.sh): Download, inspect, and run locally (no sudo, SHA-256 verified).
+- [Latest Release Manifest (CDN, no API rate limit)](https://github.com/mintandkiwi/steporb/releases/latest/download/latest.json): Machine-readable latest version, asset name, download URL, and SHA-256.
+- [Direct Download (Free Pro Open Beta through 2027-03-31)](https://yancylabs.com/dl/steporb?src=llms): Latest macOS arm64 DMG (~22.1 MB).
+- [Security & Local-First Policy](https://github.com/mintandkiwi/steporb/blob/main/SECURITY.md): Offline architecture, checksum verification, and macOS Gatekeeper notes.
+
+## Quick Facts
+
+- **Platform:** macOS 13.0+ Apple Silicon (`arm64`)
+- **Bundle Path:** `/Applications/StepOrb.app`
+- **Executable / MCP Binary:** `/Applications/StepOrb.app/Contents/MacOS/steporb`
+- **MCP Invocation:** `command = "/Applications/StepOrb.app/Contents/MacOS/steporb"`, `args = ["--mcp-stdio"]`
+- **MCP Protocol:** `2024-11-05` (`serverInfo.name = "steporb-mcp"`), live GUI sync via `~/Library/Caches/StepOrb/steporb.sock` + headless Metal fallback
+- **Pricing / Beta Status:** Free Pro Open Beta through `2027-03-31` (UTC+8); all Pro & MCP features unlocked without a license key during beta.
+- **Unsigned Beta First Launch (macOS 13–27):** Run `xattr -dr com.apple.quarantine /Applications/StepOrb.app && open -a StepOrb`, or on macOS 15+ use System Settings → Privacy & Security → Open Anyway.
+
+## 13 MCP Tools
+
+- `open_model`: Open a local STEP assembly (absolute path) with optional `compare_baseline_path` A/B overlay.
+- `get_assembly_tree`: List assembly hierarchy, visibility, and optional world AABBs.
+- `get_part_info`: Exact B-Rep volume, surface area, centroid, world AABB, and joints.
+- `list_part_features`: Enumerate B-Rep face indices and analytic surface types (`plane`, `cylinder`, `cone`, `sphere`, `torus`, `bspline`, `other`).
+- `set_camera`: Set preset (`iso`, `front`, `back`, `left`, `right`, `top`, `bottom`) or explicit `eye`/`target`/`up`.
+- `set_section`: Solid-capped `planar` or cylindrical `axial` wedge sectioning with `flip` and `exclude_parts`.
+- `set_part_state`: Single or batch part visibility, opacity, color override, lock, translation, or reset.
+- `set_explode`: Assembly explode factor (`0..1`).
+- `set_joint`: Create, drive, or remove `revolute` (deg) or `slider` (mm) kinematic joints.
+- `measure`: Inspect one B-Rep entity or measure exact min distance, center distance, and angle between two entities.
+- `capture_viewport`: Export viewport PNG (`1280×800` default) and optional inline MCP image.
+- `add_review_pin`: Attach a 3D review annotation pin to a part/face/world point.
+- `get_review_context`: Export structured review context, pins, measurements, and optional screenshot.
