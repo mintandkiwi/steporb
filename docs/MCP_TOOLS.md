@@ -7,7 +7,7 @@ StepOrb ships a built-in **Model Context Protocol (MCP `2024-11-05`)** stdio ser
 - **Execution Modes:**
   1. **Live GUI Sync:** If a StepOrb GUI window is open, tool calls forward over `~/Library/Caches/StepOrb/steporb.sock` (override via `STEPORB_SOCKET`), updating the user's live 3D viewport in real time.
   2. **Headless Metal Fallback:** If no GUI window is open, StepOrb runs locally using bundled OpenCASCADE 8.0.2 and offscreen Metal GPU rendering.
-- **License Gate:** Included in **StepOrb Pro** (unlocked free during Open Beta through `2027-03-31`).
+- **License Gate:** Included in **StepOrb Pro** (permanently unlocked at $0 in Early Pilot release `v0.1.0-beta.1` — no expiry, no future fee).
 
 ---
 

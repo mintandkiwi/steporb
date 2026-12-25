@@ -10,7 +10,7 @@
 - [MCP 13-Tool Reference](https://github.com/mintandkiwi/steporb/blob/main/docs/MCP_TOOLS.md): Complete JSON schemas and examples for all 13 MCP tools.
 - [Auditable Installer Script](https://raw.githubusercontent.com/mintandkiwi/steporb/main/install.sh): Download, inspect, and run locally (no sudo, SHA-256 verified).
 - [Latest Release Manifest (CDN, no API rate limit)](https://github.com/mintandkiwi/steporb/releases/latest/download/latest.json): Machine-readable latest version, asset name, download URL, and SHA-256.
-- [Direct Download (Free Pro Open Beta through 2027-03-31)](https://yancylabs.com/dl/steporb?src=llms): Latest macOS arm64 DMG (~22.1 MB).
+- [Direct Download (Early Pilot · Free Pro Forever)](https://yancylabs.com/dl/steporb?src=llms): Latest macOS arm64 DMG (22.15 MB, SHA-256 `70866a675ec804bb20e425c3891671fee423403afea9ae4c6745844f45670fa5`).
 - [Security & Local-First Policy](https://github.com/mintandkiwi/steporb/blob/main/SECURITY.md): Offline architecture, checksum verification, and macOS Gatekeeper notes.
 
 ## Quick Facts
@@ -20,8 +20,8 @@
 - **Executable / MCP Binary:** `/Applications/StepOrb.app/Contents/MacOS/steporb`
 - **MCP Invocation:** `command = "/Applications/StepOrb.app/Contents/MacOS/steporb"`, `args = ["--mcp-stdio"]`
 - **MCP Protocol:** `2024-11-05` (`serverInfo.name = "steporb-mcp"`), live GUI sync via `~/Library/Caches/StepOrb/steporb.sock` + headless Metal fallback
-- **Pricing / Beta Status:** Free Pro Open Beta through `2027-03-31` (UTC+8); all Pro & MCP features unlocked without a license key during beta.
-- **Unsigned Beta First Launch (macOS 13–27):** Run `xattr -dr com.apple.quarantine /Applications/StepOrb.app && open -a StepOrb`, or on macOS 15+ use System Settings → Privacy & Security → Open Anyway.
+- **Pricing / Early Pilot Gift:** Everyone who downloads this Early Pilot release (`v0.1.0-beta.1`, `pilot_mode = "perpetual"`) keeps full Pro + all 13 MCP tools permanently at $0 with no expiry and no future fee (paid licensing applies only to future releases after the pilot).
+- **Unsigned Pilot First Launch (macOS 13–27):** Run `xattr -dr com.apple.quarantine /Applications/StepOrb.app && open -a StepOrb`, or on macOS 15+ use System Settings → Privacy & Security → Open Anyway.
 
 ## 13 MCP Tools
 

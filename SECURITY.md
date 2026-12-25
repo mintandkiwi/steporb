@@ -18,9 +18,9 @@ shasum -a 256 -c StepOrb-0.1.0-arm64.dmg.sha256
 
 Do not blindly pipe remote installer URLs into a shell. Download `install.sh`, inspect its contents, and run it locally.
 
-## Unsigned Open Beta Builds & macOS Gatekeeper
+## Unsigned Early Pilot Builds & macOS Gatekeeper
 
-During the initial Free Pro Open Beta (`through 2027-03-31`), `StepOrb.app` is ad-hoc signed (not yet notarized with an Apple Developer ID). Once you have verified the DMG SHA-256 checksum:
+During the Early Pilot phase (permanent free Pro for pilot downloaders, no expiry or future fee), `StepOrb.app` is ad-hoc signed (not yet notarized with an Apple Developer ID). Once you have verified the DMG SHA-256 checksum:
 
 - **Recommended (Terminal):**
   ```bash

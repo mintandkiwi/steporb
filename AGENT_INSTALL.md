@@ -157,13 +157,13 @@ args = ["--mcp-stdio"]
 
 Run BOTH checks before reporting success to the user:
 
-### Check 1: Cold-Start & Pro Beta Gate Check
+### Check 1: Cold-Start & Early Pilot Pro Gate Check
 ```bash
 /Applications/StepOrb.app/Contents/MacOS/steporb --bench-cold-start
 ```
 Verify the JSON output contains:
 - `"backend":"Metal"`
-- `"pro_enabled":true` (active during Free Pro Open Beta through `2027-03-31`)
+- `"pro_enabled":true` (permanently unlocked in the Early Pilot release `v0.1.0-beta.1` with no expiry or future fee)
 
 ### Check 2: MCP Stdio `initialize` + `tools/list` (13 Tools)
 ```bash

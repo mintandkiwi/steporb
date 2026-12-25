@@ -367,7 +367,7 @@ if (data.backend !== 'Metal') {
   throw new Error('Expected Metal backend, got: ' + data.backend);
 }
 if (data.pro_enabled !== true) {
-  throw new Error('Expected pro_enabled=true (Open Beta / licensed Pro), got: ' + data.pro_enabled);
+  throw new Error('Expected pro_enabled=true (Early Pilot / licensed Pro), got: ' + data.pro_enabled);
 }
 'cold_start_ms=' + Number(data.cold_start_ms).toFixed(1) + ' backend=' + data.backend + ' tier=' + data.tier + ' pro_enabled=' + data.pro_enabled;
 JXA
@@ -486,17 +486,22 @@ main() {
     log "Fetching release manifest from $MANIFEST_URL..."
     curl -fsSL --retry 2 --connect-timeout 15 "$MANIFEST_URL" -o "$manifest_file"
 
-    local version asset_name download_url manifest_sha
+    local version asset_name download_url manifest_sha pilot_mode
     version="$(parse_manifest_field "$manifest_file" version)"
     asset_name="$(parse_manifest_field "$manifest_file" asset_name)"
     download_url="$(parse_manifest_field "$manifest_file" download_url)"
     manifest_sha="$(parse_manifest_field "$manifest_file" sha256)"
+    pilot_mode="$(parse_manifest_field "$manifest_file" pilot_mode)"
 
     [[ -n "$asset_name" && -n "$download_url" && -n "$manifest_sha" ]] || die "Malformed latest.json manifest"
     local target_sha="${EXPECTED_SHA256:-$manifest_sha}"
     dmg_path="$WORK_DIR/$asset_name"
 
-    log "Latest release: StepOrb v${version} (${asset_name})"
+    if [[ -n "$pilot_mode" ]]; then
+      log "Latest release: StepOrb v${version} (${asset_name}, pilot_mode=${pilot_mode})"
+    else
+      log "Latest release: StepOrb v${version} (${asset_name})"
+    fi
     local fetched=0
     if [[ "$DIRECT_DOWNLOAD" -eq 0 ]]; then
       log "Downloading via $REDIRECT_DMG_URL..."
